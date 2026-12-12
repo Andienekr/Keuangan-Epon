@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Input - Epon Finance 💗</title>
+  <link rel="icon" href="assets/favicon.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="main" id="main">
+    <header class="hero">
+      <h1>Kelola Keuangan ✏️</h1>
+      <p>Catat pemasukan, pengeluaran, dan target Epoon 💗</p>
+    </header>
+
+    <div class="card stat bal" style="margin-bottom:16px"><small>💰 Total uang Epon sekarang</small><b id="curBal">Rp0</b></div>
+
+    <div class="seg" id="seg">
+      <button type="button" data-tab="income">💸 Pemasukan</button>
+      <button type="button" data-tab="expense">🛍️ Pengeluaran</button>
+      <button type="button" data-tab="goal">🎯 Target</button>
+      
+    </div>
+
+    <form id="fTx" class="card" autocomplete="off">
+      <h2 id="txTitle"></h2>
+      <label>Tanggal<input type="date" id="tDate" required></label>
+      <label><span id="tLabel"></span><input id="tTitle" maxlength="60" required></label>
+      <label>Kategori<select id="tCat"></select></label>
+      <label>Nominal (Rp)<input type="text" id="tAmt" inputmode="numeric" placeholder="50.000" required><small id="tHint"></small></label>
+      <label>Catatan (opsional)<textarea id="tNote" rows="2" maxlength="200"></textarea></label>
+      <div class="row"><button class="btn" type="submit" id="tBtn">Simpan 💾</button><button class="btn ghost" type="button" data-cancel hidden>Batal</button></div>
+    </form>
+
+    <form id="fGoal" class="card" autocomplete="off" hidden>
+      <h2 id="gTitle"></h2>
+      <label>Nama target<input id="gName" maxlength="60" placeholder="Liburan ke Jepang" required></label>
+      <label>Nominal target (Rp)<input type="text" id="gAmt" inputmode="numeric" placeholder="10.000.000" required></label>
+      <label>Tanggal target<input type="date" id="gDate" required></label>
+      <div class="row"><button class="btn" type="submit">Simpan target 💾</button><button class="btn ghost" type="button" data-cancel hidden>Batal</button></div>
+    </form>
+
+
+    <section class="card">
+      <h2>🧾 Transaksi terbaru</h2>
+      <div class="list" id="txList"></div>
+    </section>
+    <section class="card">
+      <h2>🎯 Target Epon</h2>
+      <div class="list" id="goalList"></div>
+    </section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/input.js"></script>
+</body>
+</html>

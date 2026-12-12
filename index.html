@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Dashboard - Epon Finance 💗</title>
+  <link rel="icon" href="assets/favicon.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="main" id="main">
+    <header class="hero">
+      <h1>Cute Finance Punya Epon <span class="beat">💗</span></h1>
+      <p>Catat pemasukan, pengeluaran, dan target Epoon 💗</p>
+    </header>
+
+    <section class="grid">
+      <div class="card stat bal"><small>💰 Total uang Epon</small><b id="sBal">Rp0</b></div>
+      <div class="card stat inc"><small>💸 Total pemasukan</small><b id="sInc">Rp0</b></div>
+      <div class="card stat exp"><small>🛍️ Total pengeluaran</small><b id="sExp">Rp0</b></div>
+    </section>
+
+    <section class="card">
+      <div class="head">
+        <h2>📅 Ringkasan bulanan</h2>
+        <select id="fMonth" aria-label="Pilih bulan" style="width:auto"></select>
+      </div>
+      <div class="mrow">
+        <div><small>Masuk</small><b id="mInc"></b></div>
+        <div><small>Keluar</small><b id="mExp"></b></div>
+        <div><small>Selisih</small><b id="mNet"></b></div>
+      </div>
+      <div class="split"><i id="bInc" style="background:var(--blue-d)"></i><i id="bExp" style="background:var(--pink-d)"></i></div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>🎯 Target tabungan</h2><a class="btn" href="input.html?tab=goal">+ Target</a></div>
+      <div class="list" id="goals"></div>
+    </section>
+
+    <section class="card">
+      <div class="head"><h2>🧾 Riwayat transaksi</h2><a class="btn" href="input.html">+ Catat</a></div>
+      <div class="chips" id="fType"><button data-v="all">Semua</button><button data-v="income">💸 Pemasukan</button><button data-v="expense">🛍️ Pengeluaran</button></div>
+      <div class="filters">
+        <input id="fQ" type="search" placeholder="🔍 Cari deskripsi atau catatan">
+        <select id="fHMonth" aria-label="Bulan riwayat"></select>
+        <select id="fCat" aria-label="Kategori"></select>
+      </div>
+      <div class="list" id="txs"></div>
+    </section>
+  </main>
+  <script src="js/storage.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
